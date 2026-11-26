@@ -1,0 +1,9 @@
+{
+  "chunk_words": 180,
+  "overlap_words": 40,
+  "resources": [
+    {"path": "/home/you/Documents/books", "prefix": "books/", "type": "book"},
+    {"path": "/home/you/Documents/papers", "prefix": "papers/", "type": "paper"},
+    {"path": "/home/you/Documents/notes", "prefix": "notes/", "type": "notebook"}
+  ]
+}

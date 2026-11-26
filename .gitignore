@@ -1,0 +1,17 @@
+# Personal settings (copy settings.example.json to settings.json)
+settings.json
+
+# Generated data: never publish (may contain copyrighted text)
+veri/
+metin/
+transkript/
+page_images/
+KAYNAKLAR.md
+*.pdf
+
+# Python / editor
+__pycache__/
+*.pyc
+pdf_find_venv/
+.venv/
+.vscode/
