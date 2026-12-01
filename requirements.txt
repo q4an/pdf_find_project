@@ -1,0 +1,10 @@
+numpy
+pymupdf
+requests
+tokenizers
+pyarrow
+huggingface_hub
+# Install PyTorch separately for your GPU/CPU: https://pytorch.org/get-started/locally/
+torch
+# Optional, only for scanned PDFs (ocr.py):
+# easyocr
