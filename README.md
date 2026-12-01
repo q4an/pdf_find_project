@@ -3,7 +3,7 @@
 English | [Türkçe](README.tr.md)
 
 Search your own PDF library by **meaning** and by **keywords**, fully offline, with an embedding model
-that is trained from scratch in this repo (a ~46M-parameter transformer encoder, plain PyTorch).
+that is trained from scratch in this repo (a ~46M-parameter transformer encoder, plain PyTorch).This is like a medicine for privacy especially for resercher.This is one of my portfolio projects, I want to learn model building and tokenization , İf you want more efficient local search chech my other projects pdf_find_local.
 
 > **Status:** the search tool and the training code are finished, but **no trained weights are included**.
 > `index.py` needs `model/weights/own-v1.pt`, so you must train the model first (days on one GPU, see
