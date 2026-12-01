@@ -20,3 +20,4 @@ pdf_find_venv/
 corpus.txt
 model/data_set/
 model/weights/
+docs/
