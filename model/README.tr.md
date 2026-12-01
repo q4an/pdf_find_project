@@ -64,3 +64,16 @@ Notlar:
 - Eğitilmiş ağırlıklar (`weights/`) Vikipedi verisinden türetildiği için CC BY-SA koşuluna tabi sayılabilir.
 - Veri (`data_set/`) ve ağırlıklar depoya konmaz. Paylaşmadan önce CC BY-SA koşulları kontrol edilir.
 - Kendi PDF'lerin çift verisine girer. O veri paylaşılmaz.
+
+## Dosya notları
+
+- `check.py`: sağlık kontrolleri. Kökten `python -m model.check params | tokenizer | overfit | speed | pairs | all`. `overfit` ve `speed` GPU ve torch ister. `pairs` için `model/weights/own-v1.pt` gerekir.
+- `config.py`: model boyutları ve özel token numaraları. `from model.config import get_config, PAD, UNK, CLS, SEP, MASK`. BASE yaklaşık 46M, PILOT yaklaşık 10M parametre (küçük denemeler için).
+- `data.py`: Vikipedi dilimi indirir (`python model/data.py tr` ya da `en`, `model/data_set/wiki_<lang>.txt` yazar) ve metni token dosyasına çevirir (`tokenize_files` yazar, `TokenStream` okur). Maskeleme ve çift veri de burada. Kaynak: wikimedia/wikipedia (CC BY-SA).
+- `finetune.py`: aşama 2, aşama 1 ağırlıklarından karşıt öğrenme (InfoNCE). `python -m model.finetune --pairs model/data_set/pairs_wiki_tr.jsonl model/data_set/pairs_pdf.jsonl`. Çıktı: `model/weights/own-v1.pt`. Kayıtlar `model/weights/ckpt/` altına gider; `--resume` ile devam edilir.
+- `make_pairs.py`: aşama 2 için eşleşen metin çiftleri üretir (JSONL: `{"a", "b", "group"}`). `python model/make_pairs.py wikipedia --lang tr --limit 100000` ve `python model/make_pairs.py pdf`. Çıktı: `model/data_set/pairs_wiki_<lang>.jsonl` ve `pairs_pdf.jsonl`. PDF çiftleri kendi kitaplarından çıkar, depoya konmaz.
+- `network.py`: transformer encoder (saf PyTorch). `from model.network import Encoder, count_params`. Doğrudan çalıştırılmaz.
+- `pretrain.py`: aşama 1, maskeli kelime tahmini (MLM). `python -m model.pretrain --config base --tokens 500000000`. Durursa aynı komutu `--resume` ile çalıştır. Çıktı: `model/weights/pretrained.pt`, günlük: `model/weights/pretrain.log`.
+- `tokenizer.py`: BPE sözlüğünü eğitir. `python model/tokenizer.py model/data_set/wiki_tr.txt model/data_set/wiki_en.txt`. Çıktı: `model/weights/tokenizer.json`.
+- `train_utils.py`: tohum, öğrenme oranı, checkpoint, günlük. `pretrain.py` ve `finetune.py` kullanır.
+- `../embedder.py`: metni 512 sayılık, birim uzunlukta vektöre çevirir. `index.py` ve `search.py` yalnızca `NAME`, `embed_passages` ve `embed_query` kullanır. `model/weights/tokenizer.json` ve `model/weights/own-v1.pt` gerekir (önce eğitim). `embed_passages(texts)` `(n, 512)` float32, satırlar L2 normlu döndürür; `embed_query(text)` `(512,)` döndürür. `NAME` değişirse `index.py` tüm kitapları yeniden indeksler.
