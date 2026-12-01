@@ -18,5 +18,5 @@ pdf_find_venv/
 
 # Model: veri ve ağırlıklar
 corpus.txt
-model/data_cache/
+model/data_set/
 model/weights/
