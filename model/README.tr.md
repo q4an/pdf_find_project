@@ -24,7 +24,7 @@ model/
   pretrain.py      aşama 1 (MLM)
   make_pairs.py    aşama 2 çift verisi (Vikipedi ve kendi PDF'lerin)
   finetune.py      aşama 2 (InfoNCE)
-  train_utils.py   checkpoint, devam etme, günlük, sıcaklık bekleme
+  train_utils.py   checkpoint, devam etme, günlük
   check.py         sağlık kontrolleri
   data_set/        ham metin, token dosyası, çiftler (git'e girmez)
   weights/         tokenizer.json, pretrained.pt, own-v1.pt (git'e girmez)

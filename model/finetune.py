@@ -22,7 +22,7 @@ from model.config import get_config
 from model.data import PairData
 from model.network import Encoder
 from model.train_utils import (Logger, file_hash, save_checkpoint, get_lr, get_rng_state, set_rng_state,
-                               load_latest, wait_if_hot, set_seed)
+                               load_latest, set_seed)
 
 WEIGHTS = Path(__file__).resolve().parent / "weights"  # folder with the weights (this file's folder + weights)
 CKPT = WEIGHTS / "ckpt"                                # folder for checkpoints
@@ -107,9 +107,6 @@ def main():
     count = 0                                             # number of steps done in this run (for speed math)
     model.train()                                         # switch the model to training mode
     for step in range(start, a.steps):                    # main training loop: one loop = one update
-        if step % 20 == 0:                                # every 20 steps, check the GPU temperature
-            wait_if_hot()                                 # pause if the GPU is too hot
-
         ids_a, real_a, ids_b, real_b = data.batch(step, a.batch)  # get a batch: texts A and matching texts B
         # ids = token numbers, real = which tokens are real (not padding)
         ids_a, real_a = ids_a.to(device), real_a.to(device)  # move batch A to GPU or CPU

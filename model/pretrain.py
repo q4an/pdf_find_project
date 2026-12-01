@@ -21,7 +21,7 @@ from model.network import Encoder, count_params
 from model.data import TokenStream, mlm_mask
 from model.train_utils import (
     set_seed, get_rng_state, set_rng_state, get_lr, save_checkpoint,
-    load_latest, Logger, wait_if_hot, file_hash,
+    load_latest, Logger, file_hash,
 )
 
 TOKENIZER = "model/weights/tokenizer.json"  # the tokenizer file (turns words into numbers)
@@ -147,7 +147,6 @@ def main():
         bs = max(1, a.batch // 2) if long else a.batch      # half batch for memory
         acc = a.accum * 2 if long else a.accum              # double accum
 
-        wait_if_hot()                                # pause if the GPU is too hot
         lr = get_lr(step, total, a.warmup, a.lr) * lr_mult  # learning rate for this step (warmup, then decay)
         for g in opt.param_groups:                   # put the new learning rate into the optimizer
             g["lr"] = lr

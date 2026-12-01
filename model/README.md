@@ -24,7 +24,7 @@ model/
   pretrain.py      stage 1 (MLM)
   make_pairs.py    stage 2 pair data (Wikipedia and your own PDFs)
   finetune.py      stage 2 (InfoNCE)
-  train_utils.py   checkpoints, resume, log, wait when GPU is hot
+  train_utils.py   checkpoints, resume, log
   check.py         sanity checks
   data_set/        raw text, token file, pairs (not in git)
   weights/         tokenizer.json, pretrained.pt, own-v1.pt (not in git)

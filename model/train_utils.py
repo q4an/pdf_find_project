@@ -1,4 +1,4 @@
-"""Training helpers: seed, learning rate, checkpoints, logger, GPU temperature.
+"""Training helpers: seed, learning rate, checkpoints, logger.
 Not run on its own; pretrain.py and finetune.py import it.
 Example: from model.train_utils import save_checkpoint, load_latest, Logger
 """
@@ -8,8 +8,6 @@ import hashlib
 import math
 import os
 import random
-import subprocess
-import time
 from pathlib import Path
 
 # Third-party: numpy for number arrays, torch for deep learning.
@@ -112,42 +110,6 @@ class Logger:
         # Also add the same line to the end of the log file. utf-8 for Turkish letters.
         with open(self.path, "a", encoding="utf-8") as f:
             f.write(line + "\n")
-
-
-def gpu_temp():
-    # Ask the NVIDIA tool nvidia-smi for the GPU temperature (Celsius). None if we cannot get it.
-    try:
-        # Run the command and capture its text output. Give up after 10 seconds.
-        res = subprocess.run(
-            ["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
-            capture_output=True, text=True, timeout=10,
-        )
-        # Non-zero exit code means the command failed (for example no NVIDIA GPU).
-        if res.returncode != 0:
-            return None
-        # Take the first line (first GPU) and turn the text into a number.
-        return int(res.stdout.strip().splitlines()[0])
-    # Any failure (no tool, bad output, timeout) means we return None.
-    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
-        return None
-
-
-def wait_if_hot(limit=83, resume=75):
-    # If the GPU is above limit, wait until it is at resume or below.
-    # Two numbers (83 and 75) leave a gap, so it does not stop and start again every second.
-    temp = gpu_temp()
-    # No reading, or cool enough: do nothing and go on.
-    if temp is None or temp < limit:
-        return
-    print(f"WARNING: GPU {temp} C, pausing training until it is {resume} C or less.", flush=True)
-    # Check every 30 seconds until it is cool (or the sensor is gone).
-    while True:
-        time.sleep(30)
-        temp = gpu_temp()
-        if temp is None or temp <= resume:
-            break
-        print(f"GPU {temp} C, waiting...", flush=True)
-    print("GPU cooled down, resuming training.", flush=True)
 
 
 def file_hash(path):
